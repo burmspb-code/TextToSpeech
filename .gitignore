@@ -1,36 +1,49 @@
-# --- Окружение ---
+# Python — кэши и артефакты
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Окружение и секреты (правило из docs/INDEX.md)
+.env
 .venv/
 venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
+rustore_local.json
+src/core/google-services.json
 
-# --- IDE ---
+# Локальные данные и конфигурация сервера (перенесено из API-server,
+# чтобы автозагрузка kit не теряла эти правила)
 .idea/
-.vscode/
+data/
+/docs/private/
+/config/health-checks.json
+connection_settings.json
 
-# --- Сгенерированные файлы (аудио, скриншоты, примеры) ---
+# Команды оркестрации /o/* хранятся в git (решение 2026-12-05)
+!.opencode/
+!.opencode/commands/
+!.opencode/commands/o/
+!.opencode/commands/o/*.md
+
+# Явно отменяем глобальные исключения из ~/.config/git/ignore:
+# агентские и проектные файлы должны храниться в git каждого проекта
+!AGENTS.md
+!КОМАНДЫ.md
+!ИНСТРУКЦИЯ.md
+!docs/INDEX.md
+!docs/workflow.md
+!docs/handoff.md
+!docs/decisions.md
+
+# Сгенерированные артефакты: аудио, скриншоты, логи (правило из ebc91ad)
 output/*
 !output/.gitkeep
 
-# --- Модели (скачиваются при установке, ~60 МБ каждая) ---
+# Модели скачиваются при установке (~60 МБ каждая), в git не хранятся
 models/
 *.onnx
 *.onnx.json
-
-# --- Кэши инструментов ---
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
-dist/
-
-# --- Агентский workflow (правило продублировано в глобальный ignore) ---
-/AGENTS.md
-/.opencode/
-/КОМАНДЫ.md
-/ИНСТРУКЦИЯ.md
-/docs/INDEX.md
-/docs/workflow.md
-/docs/handoff.md
-/docs/decisions.md
-# /docs/topics/ — исключение: карточки тем хранятся в git
+*.pt
+*.wav
+*.mp3
+*.log
