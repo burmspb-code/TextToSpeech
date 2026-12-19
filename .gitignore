@@ -1,31 +1,49 @@
-# Python — кэши и артефакты
-__pycache__/
-*.pyc
-.pytest_cache/
-.ruff_cache/
-
-# Окружение и секреты (правило из docs/INDEX.md)
-.env
+# --- Окружение ---
 .venv/
 venv/
-rustore_local.json
-src/core/google-services.json
+__pycache__/
+*.py[cod]
+*.egg-info/
+.env
 
-# Локальные данные и конфигурация сервера (перенесено из API-server,
-# чтобы автозагрузка kit не теряла эти правила)
+# --- IDE ---
 .idea/
+.vscode/
+
+# --- Локальные данные и конфигурация сервера ---
 data/
 /docs/private/
 /config/health-checks.json
 connection_settings.json
+rustore_local.json
+src/core/google-services.json
 
-# Команды оркестрации /o/* хранятся в git (решение 2026-12-05)
+# --- Сгенерированные файлы (аудио, скриншоты, логи) ---
+output/*
+!output/.gitkeep
+*.wav
+*.mp3
+*.ogg
+*.log
+
+# --- Модели (скачиваются при установке, ~60 МБ каждая) ---
+models/
+*.onnx
+*.onnx.json
+*.pt
+
+# --- Кэши инструментов ---
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Команды оркестрации /o/* хранятся в git (решение 2026-12-05) ---
 !.opencode/
 !.opencode/commands/
 !.opencode/commands/o/
 !.opencode/commands/o/*.md
 
-# Явно отменяем глобальные исключения из ~/.config/git/ignore:
+# --- Явно отменяем глобальные исключения из ~/.config/git/ignore:
 # агентские и проектные файлы должны храниться в git каждого проекта
 !AGENTS.md
 !КОМАНДЫ.md
@@ -34,16 +52,3 @@ connection_settings.json
 !docs/workflow.md
 !docs/handoff.md
 !docs/decisions.md
-
-# Сгенерированные артефакты: аудио, скриншоты, логи (правило из ebc91ad)
-output/*
-!output/.gitkeep
-
-# Модели скачиваются при установке (~60 МБ каждая), в git не хранятся
-models/
-*.onnx
-*.onnx.json
-*.pt
-*.wav
-*.mp3
-*.log
